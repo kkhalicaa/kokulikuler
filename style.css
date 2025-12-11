@@ -1,0 +1,826 @@
+/* RESET DASAR */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Arial', sans-serif;
+}
+
+:root {
+    --primary-color: #D2691E; /* Earthy orange */
+    --secondary-color: #FFD700; /* Golden yellow */
+    --accent-color: #228B22; /* Vibrant green */
+    --text-dark: #8B4513; /* Soft brown */
+    --text-light: #FFF8DC; /* Creamy white */
+    --background-light: #FFF8DC; /* Creamy white background */
+    --background-gradient: linear-gradient(135deg, #FFF8DC 0%, #F5DEB3 100%);
+}
+
+body {
+    line-height: 1.6;
+    color: var(--text-dark);
+    background-color: var(--background-light);
+}
+
+/* --- NAVBAR/HEADER STYLES --- */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: var(--text-light);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color);
+}
+.logo a {
+    text-decoration: none;
+    color: var(--primary-color);
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li a {
+    text-decoration: none;
+    color: var(--text-dark);
+    padding: 10px 15px;
+    transition: color 0.3s;
+}
+
+.navbar ul li a:hover {
+    color: var(--primary-color);
+}
+
+/* Navbar slide-down animation */
+.navbar {
+    transform: translateY(-100%);
+    animation: slideDown 1s ease-out forwards;
+}
+
+@keyframes slideDown {
+    to {
+        transform: translateY(0);
+    }
+}
+
+/* --- INDEX.HTML - HERO SECTION STYLES --- */
+.hero-section {
+    min-height: 70vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 100px 20px;
+    background-image: url('foto kuliner.jpeg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    z-index: 1;
+}
+
+.hero-section > * {
+    position: relative;
+    z-index: 2;
+}
+
+.main-title {
+    font-size: 36px;
+    color: var(--primary-color);
+    margin-bottom: 40px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--secondary-color);
+    display: inline-block;
+}
+
+.button-link {
+    display: inline-block;
+    padding: 15px 30px;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: bold;
+    letter-spacing: 1px;
+    border-radius: 50px;
+    transition: all 0.3s;
+}
+
+.button-link:hover {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* Hero section fade-in animation */
+.hero-section > * {
+    opacity: 0;
+    transform: translateY(50px);
+    animation: fadeInUp 1.2s ease-out forwards;
+}
+
+.hero-section .main-title {
+    animation-delay: 0.3s;
+}
+
+.hero-section .button-link {
+    animation-delay: 0.6s;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeInUpCard {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- RESEP.HTML - RECIPE LIST STYLES --- */
+.recipe-list-container {
+    padding: 40px 50px;
+}
+
+.page-header {
+    font-size: 32px;
+    color: var(--primary-color);
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 40px;
+    color: #666;
+}
+
+/* Tampilan Grid Resep */
+.recipe-grid {
+    display: grid;
+    /* Kolom responsif */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.recipe-card {
+    background: var(--text-light);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s, box-shadow 0.3s;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUpCard 0.8s ease-out forwards;
+}
+
+.recipe-card:nth-child(1) { animation-delay: 0.1s; }
+.recipe-card:nth-child(2) { animation-delay: 0.2s; }
+.recipe-card:nth-child(3) { animation-delay: 0.3s; }
+.recipe-card:nth-child(4) { animation-delay: 0.4s; }
+.recipe-card:nth-child(5) { animation-delay: 0.5s; }
+.recipe-card:nth-child(6) { animation-delay: 0.6s; }
+.recipe-card:nth-child(7) { animation-delay: 0.7s; }
+.recipe-card:nth-child(8) { animation-delay: 0.8s; }
+.recipe-card:nth-child(9) { animation-delay: 0.9s; }
+.recipe-card:nth-child(10) { animation-delay: 1.0s; }
+
+.recipe-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.recipe-image {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.recipe-info {
+    padding: 20px;
+}
+
+.recipe-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 5px;
+}
+
+.category {
+    font-size: 12px;
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.address {
+    font-size: 13px;
+    color: #666;
+    margin-bottom: 10px;
+    font-style: italic;
+}
+
+.description {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 15px;
+}
+
+.favorite-btn {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.favorite-btn:hover {
+    background-color: #003366;
+}
+
+/* Gaya tombol setelah di-klik (dari JavaScript) */
+.favorite-btn.active {
+    background-color: var(--secondary-color);
+    font-weight: bold;
+}
+
+/* --- MODAL STYLES --- */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: auto;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.modal-content {
+    background-color: var(--text-light);
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%;
+    max-width: 600px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+}
+
+#modal-image {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+#modal-description {
+    margin-bottom: 20px;
+    font-size: 16px;
+    color: #555;
+}
+
+#modal-ingredients,
+#modal-steps {
+    margin-bottom: 20px;
+}
+
+#modal-ingredients li,
+#modal-steps li {
+    margin-bottom: 5px;
+}
+
+/* --- WILAYAH.HTML - REGION SPECIFIC STYLES --- */
+.region-section {
+    margin-bottom: 60px;
+    padding: 20px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(240, 240, 240, 0.8));
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(0, 77, 153, 0.1);
+}
+
+.region-section h2 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.region-section h2::after {
+    content: '';
+    display: block;
+    width: 50px;
+    height: 3px;
+    background: var(--secondary-color);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+/* Unique colors for each region */
+.region-section:nth-child(1) { /* Jawa */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(0, 77, 153, 0.05));
+}
+
+.region-section:nth-child(2) { /* Sumatera */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 153, 0, 0.05));
+}
+
+.region-section:nth-child(3) { /* Bali */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 102, 102, 0.05));
+}
+
+.region-section:nth-child(4) { /* Sulawesi */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(102, 153, 255, 0.05));
+}
+
+.region-section:nth-child(5) { /* Kalimantan */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(153, 102, 255, 0.05));
+}
+
+.region-section:nth-child(6) { /* NTB */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 153, 153, 0.05));
+}
+
+.region-section:nth-child(7) { /* Maluku */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(153, 255, 153, 0.05));
+}
+
+.region-section:nth-child(8) { /* Nasional */
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 204, 102, 0.05));
+}
+
+/* --- CERITA-WARISAN.HTML - HERITAGE STYLES --- */
+.heritage-container {
+    padding: 40px 50px;
+    background: linear-gradient(to bottom, #f9f9f9, #e6f2ff);
+    min-height: 100vh;
+}
+
+.heritage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.heritage-card {
+    background: var(--text-light);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    border: 2px solid transparent;
+    background: linear-gradient(145deg, #ffffff, #f0f8ff);
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUpCard 0.8s ease-out forwards;
+}
+
+.heritage-card:nth-child(1) { animation-delay: 0.1s; }
+.heritage-card:nth-child(2) { animation-delay: 0.2s; }
+.heritage-card:nth-child(3) { animation-delay: 0.3s; }
+.heritage-card:nth-child(4) { animation-delay: 0.4s; }
+.heritage-card:nth-child(5) { animation-delay: 0.5s; }
+.heritage-card:nth-child(6) { animation-delay: 0.6s; }
+.heritage-card:nth-child(7) { animation-delay: 0.7s; }
+.heritage-card:nth-child(8) { animation-delay: 0.8s; }
+.heritage-card:nth-child(9) { animation-delay: 0.9s; }
+.heritage-card:nth-child(10) { animation-delay: 1.0s; }
+
+.heritage-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+    border-color: var(--primary-color);
+}
+
+.heritage-image {
+    height: 250px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.heritage-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(0, 77, 153, 0.3), rgba(255, 153, 0, 0.3));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.heritage-card:hover .heritage-image::before {
+    opacity: 1;
+}
+
+.heritage-content {
+    padding: 30px;
+}
+
+.heritage-content h2 {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-align: center;
+    position: relative;
+}
+
+.heritage-content h2::after {
+    content: '';
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: var(--secondary-color);
+    margin: 8px auto;
+}
+
+.heritage-content p {
+    line-height: 1.8;
+    color: #444;
+    font-size: 16px;
+    text-align: justify;
+}
+
+/* --- KONTTRIBUSI.HTML - CONTRIBUTION FORM STYLES --- */
+.contribution-container {
+    padding: 40px 50px;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+.contribution-container::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('pattern-bg.png'); /* Optional pattern image */
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+/* --- EATERY GRID STYLES --- */
+.eatery-grid-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.eatery-grid-header h2 {
+    font-size: 32px;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+    position: relative;
+}
+
+.eatery-grid-header h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background: var(--secondary-color);
+    margin: 10px auto;
+    border-radius: 2px;
+}
+
+.eatery-grid-header p {
+    font-size: 18px;
+    color: #666;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+.eatery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.eatery-card {
+    background: var(--text-light);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeInUpCard 0.8s ease-out forwards;
+}
+
+.eatery-card:nth-child(1) { animation-delay: 0.1s; }
+.eatery-card:nth-child(2) { animation-delay: 0.2s; }
+.eatery-card:nth-child(3) { animation-delay: 0.3s; }
+.eatery-card:nth-child(4) { animation-delay: 0.4s; }
+.eatery-card:nth-child(5) { animation-delay: 0.5s; }
+.eatery-card:nth-child(6) { animation-delay: 0.6s; }
+.eatery-card:nth-child(7) { animation-delay: 0.7s; }
+.eatery-card:nth-child(8) { animation-delay: 0.8s; }
+.eatery-card:nth-child(9) { animation-delay: 0.9s; }
+.eatery-card:nth-child(10) { animation-delay: 1.0s; }
+
+.eatery-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+}
+
+.eatery-image {
+    height: 220px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.eatery-image::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(45deg, rgba(210, 105, 30, 0.4), rgba(255, 215, 0, 0.4));
+    opacity: 0;
+    transition: opacity 0.4s ease;
+}
+
+.eatery-card:hover .eatery-image::before {
+    opacity: 1;
+}
+
+.eatery-info {
+    padding: 25px;
+}
+
+.eatery-info h3 {
+    color: var(--primary-color);
+    margin-bottom: 8px;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.eatery-info .region {
+    font-size: 14px;
+    color: var(--secondary-color);
+    margin-bottom: 15px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.eatery-info .location {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 15px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.eatery-info .location::before {
+    content: '📍';
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 16px;
+}
+
+.eatery-info .description {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.eatery-info .signature {
+    font-size: 14px;
+    color: var(--accent-color);
+    font-weight: 600;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+    position: relative;
+    padding-left: 20px;
+}
+
+.eatery-info .signature::before {
+    content: '🍽️';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    font-size: 16px;
+}
+
+.contribution-form-section {
+    background: var(--text-light);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    margin-bottom: 50px;
+    border: 1px solid rgba(0, 77, 153, 0.1);
+}
+
+.contribution-form-section h2 {
+    font-size: 28px;
+    color: var(--primary-color);
+    margin-bottom: 30px;
+    text-align: center;
+    position: relative;
+}
+
+.contribution-form-section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background: var(--secondary-color);
+    margin: 10px auto;
+}
+
+.contribution-form {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: var(--text-dark);
+    font-size: 16px;
+    position: relative;
+    padding-left: 25px;
+}
+
+.form-group label::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 20px;
+    height: 20px;
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* Specific icons for each label */
+.form-group:nth-child(1) label::before { /* Nama Kedai */
+    content: '🏪';
+    font-size: 18px;
+}
+
+.form-group:nth-child(2) label::before { /* Wilayah */
+    content: '🗺️';
+    font-size: 18px;
+}
+
+.form-group:nth-child(3) label::before { /* Deskripsi */
+    content: '📝';
+    font-size: 18px;
+}
+
+.form-group:nth-child(4) label::before { /* Hidangan Signature */
+    content: '🍽️';
+    font-size: 18px;
+}
+
+.form-group:nth-child(5) label::before { /* Lokasi */
+    content: '📍';
+    font-size: 18px;
+}
+
+.form-group:nth-child(6) label::before { /* Gambar */
+    content: '📷';
+    font-size: 18px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 15px;
+    border: 2px solid #ddd;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 10px rgba(0, 77, 153, 0.2);
+    background: var(--text-light);
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.submit-btn {
+    display: block;
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--primary-color), #005999);
+    color: var(--text-light);
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.submit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0, 77, 153, 0.3);
+}
+
+.guidelines-section {
+    background: var(--text-light);
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    border-left: 5px solid var(--secondary-color);
+}
+
+.guidelines-section h2 {
+    font-size: 24px;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+}
+
+.guidelines-section ul {
+    list-style: none;
+    padding: 0;
+}
+
+.guidelines-section li {
+    padding: 10px 0;
+    padding-left: 25px;
+    position: relative;
+    color: #555;
+    line-height: 1.6;
+}
+
+.guidelines-section li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--secondary-color);
+    font-weight: bold;
+    font-size: 18px;
+}
